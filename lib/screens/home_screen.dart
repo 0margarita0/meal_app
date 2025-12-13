@@ -5,8 +5,12 @@ import '../models/category.dart';
 import '../widgets/category_card.dart';
 import 'category_meals_screen.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
+
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
@@ -58,14 +62,29 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Meal Categories"),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.shuffle),
-            onPressed: showRandomMeal,
-          )
-        ],
-      ),
+  title: Text("Meal Categories"),
+  actions: [
+    // ⭐ FAVORITES
+    IconButton(
+      icon: const Icon(Icons.star),
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const FavoritesScreen(),
+          ),
+        );
+      },
+    ),
+
+    // 🔀 RANDOM MEAL
+    IconButton(
+      icon: const Icon(Icons.shuffle),
+      onPressed: showRandomMeal,
+    ),
+  ],
+),
+
       body: isLoading
           ? Center(child: CircularProgressIndicator())
           : Column(

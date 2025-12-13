@@ -7,7 +7,7 @@ import '../models/meal_detail.dart';
 class MealDetailScreen extends StatefulWidget {
   final String mealId;
 
-  MealDetailScreen({required this.mealId});
+  const MealDetailScreen({super.key, required this.mealId});
 
   @override
   _MealDetailScreenState createState() => _MealDetailScreenState();
